@@ -1,0 +1,17 @@
+[package]
+name = "nuglauncher"
+version = "0.1.0"
+edition = "2021"
+description = "A dark, sidebar-style app launcher for Hyprland (GTK4 + layer-shell)"
+license = "MIT"
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.9", features = ["v4_8"] }
+gtk4-layer-shell = "0.4"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
